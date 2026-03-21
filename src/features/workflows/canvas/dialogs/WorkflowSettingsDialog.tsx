@@ -25,6 +25,8 @@ interface WorkflowSettingsDialogProps {
   isOpen: boolean;
   onClose: () => void;
   workflowId?: number;
+  workflowName: string;
+  onWorkflowNameChange: (name: string) => void;
   checkpointerEnabled: boolean;
   onToggleCheckpointer: () => void;
   globalRecursionLimit: number;
@@ -46,6 +48,8 @@ const WorkflowSettingsDialog = memo(function WorkflowSettingsDialog({
   setGlobalRecursionLimit,
   customOutputPath,
   onOutputPathChange,
+  workflowName,
+  onWorkflowNameChange,
 }: WorkflowSettingsDialogProps) {
   const [localPath, setLocalPath] = useState<string>(customOutputPath || '');
   const [showFolderBrowser, setShowFolderBrowser] = useState(false);
@@ -278,7 +282,32 @@ const WorkflowSettingsDialog = memo(function WorkflowSettingsDialog({
           </div>
 
           <div className="p-6 space-y-6 overflow-y-auto flex-1">
+            {/* Workflow Name Setting */}
+            <div>
+              <label className="text-sm font-medium block mb-1" style={{ color: 'var(--color-text-primary)' }}>
+                Workflow Name
+              </label>
+              <p className="text-xs mb-3" style={{ color: 'var(--color-text-muted)' }}>
+                Enter a descriptive name for this workflow.
+              </p>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={workflowName}
+                  onChange={(e) => onWorkflowNameChange(e.target.value)}
+                  placeholder="e.g., My Awesome Workflow"
+                  className="flex-1 px-3 py-2 rounded-lg text-sm"
+                  style={{
+                    backgroundColor: 'var(--color-background-dark)',
+                    border: '1px solid var(--color-border-dark)',
+                    color: 'var(--color-text-primary)',
+                  }}
+                />
+              </div>
+            </div>
+
             {/* Custom Output Path Setting */}
+
             <div>
               <label className="text-sm font-medium block mb-1" style={{ color: 'var(--color-text-primary)' }}>
                 Custom Output Directory

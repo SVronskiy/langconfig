@@ -6,7 +6,7 @@
  */
 
 import { memo } from 'react';
-import { Save, History as HistoryIcon, Settings, FolderOpen, Image, Camera } from 'lucide-react';
+import { Save, History as HistoryIcon, Settings, FolderOpen, Image, Camera, Edit2 } from 'lucide-react';
 
 interface WorkflowVersion {
   id: number;
@@ -136,22 +136,33 @@ const WorkflowToolbar = memo(function WorkflowToolbar({
                 style={{ color: 'var(--color-text-primary, #1a1a1a)', minWidth: '180px' }}
               />
             ) : (
-              <button
-                onClick={handleToggleWorkflowDropdown}
-                className="inline-flex items-center gap-1.5 px-2 py-1.5 text-sm font-semibold bg-white dark:bg-background-dark border border-gray-300 dark:border-border-dark rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+              <div 
+                className="inline-flex items-center gap-1.5 px-2 py-1.5 text-sm font-semibold bg-white dark:bg-background-dark border border-gray-300 dark:border-border-dark rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group"
                 style={{ color: 'var(--color-text-primary)' }}
-                title="Click to switch workflow or double-click name to rename"
               >
-                <span
-                  onDoubleClick={handleStartEditingName}
-                  className="max-w-[200px] truncate"
+                <div 
+                  className="flex items-center gap-2 cursor-pointer"
+                  onClick={handleStartEditingName}
+                  title="Rename workflow"
                 >
-                  {workflowName}
-                </span>
-                <span className="material-symbols-outlined text-base" style={{ color: 'var(--color-text-muted)' }}>
-                  expand_more
-                </span>
-              </button>
+                  <span className="max-w-[200px] truncate">
+                    {workflowName}
+                  </span>
+                  <Edit2 size={12} className="opacity-40 group-hover:opacity-100 transition-opacity" />
+                </div>
+                
+                <div className="w-px h-3 bg-gray-300 dark:bg-gray-700 mx-0.5" />
+                
+                <button
+                  onClick={handleToggleWorkflowDropdown}
+                  className="p-0.5 hover:bg-gray-100 dark:hover:bg-white/10 rounded transition-colors"
+                  title="Switch workflow"
+                >
+                  <span className="material-symbols-outlined text-base flex mt-0.5" style={{ color: 'var(--color-text-muted)' }}>
+                    expand_more
+                  </span>
+                </button>
+              </div>
             )}
 
             {/* Workflow Dropdown */}
@@ -190,30 +201,47 @@ const WorkflowToolbar = memo(function WorkflowToolbar({
                       filteredWorkflows.map((workflow) => {
                         const isActive = currentWorkflowId === workflow.id;
                         return (
-                          <button
+                          <div
                             key={workflow.id}
-                            onClick={() => handleWorkflowSwitch(workflow.id)}
-                            className="w-full px-3 py-2.5 text-left transition-colors border-b last:border-0"
+                            className="w-full text-left transition-colors border-b last:border-0 relative group/item"
                             style={{
                               borderColor: 'var(--color-border-dark)',
                               backgroundColor: isActive ? 'var(--color-primary-alpha, rgba(139, 92, 246, 0.1))' : 'transparent',
                               borderLeftWidth: isActive ? '3px' : '0px',
                               borderLeftColor: isActive ? 'var(--color-primary)' : 'transparent'
                             }}
-                            onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.backgroundColor = 'var(--color-background-light, rgba(255, 255, 255, 0.03))'; }}
-                            onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.backgroundColor = 'transparent'; }}
                           >
-                            <div
-                              className="font-semibold text-sm leading-tight"
-                              style={{
-                                color: isActive ? 'var(--color-primary)' : 'var(--color-text-primary)',
-                                wordBreak: 'break-word', overflowWrap: 'break-word',
-                                display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'
-                              }}
-                            >
-                              {workflow.name}
+                            <div className="flex items-center justify-between px-3 py-2.5">
+                              <button
+                                onClick={() => handleWorkflowSwitch(workflow.id)}
+                                className="flex-1 text-left min-w-0"
+                              >
+                                <div
+                                  className="font-semibold text-sm leading-tight"
+                                  style={{
+                                    color: isActive ? 'var(--color-primary)' : 'var(--color-text-primary)',
+                                    wordBreak: 'break-word', overflowWrap: 'break-word',
+                                    display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'
+                                  }}
+                                >
+                                  {workflow.name}
+                                </div>
+                              </button>
+                              
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleWorkflowSwitch(workflow.id);
+                                  setTimeout(() => handleStartEditingName(e as any), 50);
+                                }}
+                                className="p-1 px-2 opacity-0 group-hover/item:opacity-100 hover:bg-gray-100 dark:hover:bg-white/10 rounded transition-all text-xs flex items-center gap-1"
+                                style={{ color: 'var(--color-text-muted)' }}
+                              >
+                                <Edit2 size={10} />
+                                <span>Rename</span>
+                              </button>
                             </div>
-                          </button>
+                          </div>
                         );
                       })
                     )}
