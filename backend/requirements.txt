@@ -29,18 +29,18 @@ tiktoken>=0.5.0
 langchain-text-splitters  # Advanced text splitting capabilities
 
 # LlamaIndex + Vector Stores
-llama-index
-llama-index-vector-stores-postgres
-llama-index-embeddings-huggingface
-llama-index-embeddings-openai
-sentence-transformers==3.2.0
+llama-index>=0.10.0
+llama-index-vector-stores-postgres>=0.1.0
+llama-index-embeddings-huggingface>=0.1.0
+llama-index-embeddings-openai>=0.1.0
+sentence-transformers>=3.0.0
 pgvector
 numpy
 
 # Document Processing
-# Using LangChain Community loaders instead of direct libraries
-unstructured[all-docs]>=0.10.0  # Universal document loader (PDF, DOCX, etc.) with OCR
-python-docx>=1.1.0  # Word document generation for export functionality
+# Using basic unstructured to avoid heavy conflicting ML dependencies
+unstructured>=0.10.0
+python-docx>=1.1.0
 # Note: PyPDF2 and python-docx still available as fallbacks via langchain-community
 beautifulsoup4>=4.12.0
 python-magic-bin>=0.4.14; platform_system=="Windows"  # File type detection on Windows
